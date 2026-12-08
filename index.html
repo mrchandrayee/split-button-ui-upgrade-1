@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium interactive split button UI built with HTML, CSS and JavaScript.">
+<title>Split Button UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>SPLIT BUTTON UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="demo">
+    <h2>BASIC SPLIT BUTTON UI</h2>
+    <div class="button-stage basic-stage">
+      <div class="split-wrap" data-split="basic">
+        <button class="main-action basic-main" type="button" data-main-action>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.8-7-7-3.8L21 3Z"/><path d="m10 14 5-5"/></svg>
+          <span data-main-label>Send</span>
+        </button>
+        <button class="toggle-menu basic-toggle" type="button" aria-label="Open Send actions" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="action-menu basic-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-action="schedule"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Schedule for letter</button>
+          <button type="button" role="menuitem" data-action="delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m3 3v7m6-7v7"/></svg>Delete</button>
+          <button type="button" role="menuitem" data-action="draft"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4"/></svg>Save Draft</button>
+        </div>
+      </div>
+      <p class="action-feedback" aria-live="polite" data-feedback="basic"></p>
+    </div>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM SPLIT BUTTON UI</h2>
+    <div class="button-stage premium-stage">
+      <div class="split-wrap" data-split="premium">
+        <button class="main-action premium-main" type="button" data-main-action>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.2 18-3.8-7-7-3.8L21 3Z"/><path d="m10 14 5-5"/></svg>
+          <span data-main-label>Send</span>
+        </button>
+        <button class="toggle-menu premium-toggle" type="button" aria-label="Open Send actions" aria-expanded="false" aria-haspopup="true" data-menu-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="action-menu premium-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-action="schedule"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Schedule for letter</button>
+          <button type="button" role="menuitem" data-action="delete"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m3 3v7m6-7v7"/></svg>Delete</button>
+          <button type="button" role="menuitem" data-action="draft"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4"/></svg>Save Draft</button>
+        </div>
+      </div>
+      <p class="action-feedback" aria-live="polite" data-feedback="premium"></p>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript code preview">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="split-wrap"&gt;
+  &lt;button class="main-action"&gt;
+    &lt;svg&gt;...&lt;/svg&gt;
+    &lt;span&gt;Send&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="toggle-menu"
+    aria-expanded="false"&gt;
+    &lt;svg&gt;...&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class="action-menu" hidden&gt;
+    &lt;button&gt;Schedule for letter&lt;/button&gt;
+    &lt;button&gt;Delete&lt;/button&gt;
+    &lt;button&gt;Save Draft&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.split-wrap {
+  display: flex;
+  position: relative;
+}
+.main-action {
+  flex: 1;
+  border-radius: 6px 0 0 6px;
+  background: #3479df;
+}
+.toggle-menu {
+  width: 42px;
+  border-left: 1px solid #ffffff35;
+  border-radius: 0 6px 6px 0;
+}
+.action-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+}
+.action-menu[hidden] { display: none; }</code></pre>
+    </article>
+    <article class="code-panel wide">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>toggle.addEventListener("click", () =&gt; {
+  const isOpen = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!isOpen));
+  menu.hidden = isOpen;
+});
+menu.querySelectorAll("[data-action]").forEach(item =&gt; {
+  item.addEventListener("click", () =&gt; {
+    const action = item.dataset.action;
+    feedback.textContent = `${action} selected`;
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  });
+});</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION 🚀</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
